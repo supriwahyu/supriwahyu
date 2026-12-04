@@ -15,5 +15,6 @@ Database: MySQL, PostgreSQL, Redis
 Tools: Git, GitHub, Docker, Linux
 
 <p>
+  <img src="/github-metrics.svg" alt="Metrics">
   <img src="./metrics.plugin.languages.details.svg" alt="GitHub Languages Metrics" />
 </p>
