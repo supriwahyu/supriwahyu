@@ -1,9 +1,9 @@
 name: Update GitHub Statistics
 
 on:
+  workflow_dispatch:
   schedule:
     - cron: "0 0 * * *"
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,15 +12,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    permissions:
-      contents: write
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
-
-      - name: Create profile directory
-        run: mkdir -p profile
 
       - name: Generate GitHub Statistics
         uses: stats-organization/github-readme-stats-action@v2
@@ -40,16 +34,22 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
+      - name: Verify generated files
+        run: |
+          echo "Checking generated files..."
+          ls -lah profile/
+
+          test -s profile/stats.svg
+          test -s profile/top-langs.svg
+
+          echo "Both SVG files generated successfully!"
+
       - name: Commit generated files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add profile/*.svg
+          git add profile/stats.svg profile/top-langs.svg
 
-          if git diff --cached --quiet; then
-            echo "No changes detected"
-          else
-            git commit -m "Update GitHub statistics"
-            git push
-          fi
+          git commit -m "Update GitHub statistics" || exit 0
+          git push
