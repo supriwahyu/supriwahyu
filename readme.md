@@ -1,6 +1,9 @@
-<h2 align="center">📊 GitHub Statistics</h2>
+<h2 align="center">📊 GitHub Statistics & Languages</h2>
 
 <p align="center">
-  <img src="./profile/stats.svg" height="180" />
-  <img src="./profile/top-langs.svg" height="180" />
+  <img
+    src="./github-metrics.svg"
+    alt="GitHub Metrics"
+    width="100%"
+  />
 </p>
